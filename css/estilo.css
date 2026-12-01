@@ -1,0 +1,143 @@
+/* Colores del sistema como variables: se usan abajo con var(--nombre). Cambiando aqui cambia todo el sitio. */ {
+    --fondo: #f4f6f9;
+    --borde: #e2e8f0;
+    --texto: #0f172a;
+    --suave: #64748b;
+    --azul: #2563eb;
+    --azul-osc: #1d4ed8;
+    --verde: #16a34a;
+    --ambar: #d97706;
+    --rojo: #dc2626;
+}
+
+/* Estilo base de toda la pagina: fondo, color de texto y fuente Inter */
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: .95rem;
+}
+
+h2 { font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; }
+h4, h5 { font-weight: 600; }
+/* Numeros del mismo ancho para que las columnas de precios queden alineadas */
+.table td, .table th { font-variant-numeric: tabular-nums; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.barra .navbar-brand { font-weight: 700; color: var(--texto); letter-spacing: -.02em; }
+.barra .navbar-brand i {
+    background: var(--azul); color: #fff; border-radius: 8px;
+    padding: 5px 7px; margin-right: 6px; font-size: .95rem;
+}
+.barra .nav-link {
+    color: var(--suave); font-weight: 500; border-radius: 8px;
+    padding: .45rem .8rem !important; margin-left: .15rem; transition: all .15s;
+}
+.barra .nav-link:hover { color: var(--texto); background: #f1f5f9; }
+.barra .nav-link.active { color: var(--azul); background: #eff6ff; }
+
+/* ---------- Tarjetas ---------- */
+.card, .table-responsive {
+    border: 1px solid var(--borde) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05) !important;
+    background: #fff;
+}
+/* Banner azul de la pagina de inicio */
+.hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff; border-radius: 16px; padding: 1.6rem 1.8rem;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, .25);
+}
+.hero p { color: #dbeafe; }
+
+/* Alerta amarilla de stock bajo (inicio); flex-wrap hace que en celular el boton baje de linea */
+.aviso-stock {
+    display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+    border-radius: 12px; padding: .8rem 1rem;
+}
+.aviso-stock i { font-size: 1.4rem; color: var(--ambar); }
+.aviso-stock .btn { margin-left: auto; }
+
+/* Tarjetas de los modulos en el inicio (con efecto al pasar el mouse) y colores de sus iconos (.ic-*) */
+.card-modulo {
+    display: block; background: #fff; border: 1px solid var(--borde);
+    border-radius: 14px; padding: 1.3rem; height: 100%;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.card-modulo:hover {
+    transform: translateY(-4px); border-color: #bfdbfe;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .10);
+}
+.card-modulo .icono {
+    width: 52px; height: 52px; border-radius: 14px; display: flex;
+    align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: .9rem;
+}
+.card-modulo .cifra { font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--texto); }
+.card-modulo .etiqueta { color: var(--suave); font-weight: 500; margin-top: .3rem; }
+.ic-azul { background: #eff6ff; color: var(--azul); }
+.ic-verde { background: #f0fdf4; color: var(--verde); }
+.ic-ambar { background: #fffbeb; color: var(--ambar); }
+.ic-cian { background: #ecfeff; color: #0891b2; }
+.ic-rojo { background: #fef2f2; color: var(--rojo); }
+
+/* ---------- Formularios ---------- */
+.form-control, .form-select {
+    border-radius: 10px; border-color: #cbd5e1; padding: .55rem .8rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--azul); box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .15);
+}
+.barra-filtros {
+    background: #fff; border: 1px solid var(--borde); border-radius: 14px;
+    padding: .9rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+
+/* ---------- Botones ---------- */
+.btn { border-radius: 10px; font-weight: 500; }
+.btn-primary { background: var(--azul); border-color: var(--azul); }
+.btn-primary:hover { background: var(--azul-osc); border-color: var(--azul-osc); }
+.btn-sm { padding: .3rem .55rem; border-radius: 8px; }
+.btn-warning { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.btn-warning:hover { background: #fde68a; border-color: #fcd34d; color: #78350f; }
+.btn-danger { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
+.btn-danger:hover { background: #fecaca; border-color: #fca5a5; color: #991b1b; }
+.btn-info { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
+.btn-info:hover { background: #bae6fd; border-color: #7dd3fc; color: #075985; }
+.btn-secondary { background: #0f172a; border-color: #0f172a; }
+.btn-secondary:hover { background: #1e293b; border-color: #1e293b; }
+
+/* ---------- Tablas ---------- */
+.table { margin-bottom: 0; }
+.table thead th, .table-dark th {
+    background: #f8fafc !important; color: var(--suave) !important;
+    font-size: .74rem; text-transform: uppercase; letter-spacing: .05em;
+    font-weight: 600; border-bottom: 1px solid var(--borde); padding: .8rem .9rem;
+}
+.table td { padding: .8rem .9rem; border-color: #f1f5f9; vertical-align: middle; }
+.table-hover tbody tr:hover > * { background: #f8fafc; }
+
+/* Etiqueta de categoria y badge de stock: verde (>= 30), ambar (< 30) y rojo (< 15); las clases las asigna productos/index.php */
+.etiqueta-cat {
+    display: inline-block; background: #eff6ff; color: #1d4ed8; border-radius: 999px;
+    padding: .15rem .65rem; font-size: .78rem; font-weight: 500;
+}
+.badge-stock {
+    display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px;
+    padding: .2rem .7rem; font-size: .8rem; font-weight: 600; white-space: nowrap;
+}
+.stock-ok { background: #dcfce7; color: #166534; }
+.stock-medio { background: #fef3c7; color: #92400e; }
+.stock-bajo { background: #fee2e2; color: #991b1b; }
+.precio { font-weight: 600; white-space: nowrap; }
+
+/* Mensajes de exito o error que muestra el header */
+.alert { border-radius: 12px; border: 0; }
+footer { font-size: .85rem; color: var(--suave); }
